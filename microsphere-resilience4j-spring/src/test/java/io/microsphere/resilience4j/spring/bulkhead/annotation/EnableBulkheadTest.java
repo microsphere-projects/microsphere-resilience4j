@@ -28,10 +28,10 @@ import org.springframework.context.event.EventListener;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-import java.time.Duration;
-
 import static io.github.resilience4j.bulkhead.event.BulkheadEvent.Type.CALL_PERMITTED;
 import static io.microsphere.resilience4j.spring.LoggingResilience4jPlugin.NAME;
+import static java.lang.Integer.valueOf;
+import static java.time.Duration.ofSeconds;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -63,9 +63,9 @@ class EnableBulkheadTest {
         circuitBreaker.acquirePermission();
 
         CommonBulkheadConfigurationProperties.InstanceProperties instanceProperties = properties.getInstances().get("test");
-        assertEquals(Integer.valueOf(10), instanceProperties.getMaxConcurrentCalls());
-        assertEquals(Integer.valueOf(100), instanceProperties.getEventConsumerBufferSize());
-        assertEquals(Duration.ofSeconds(30), instanceProperties.getMaxWaitDuration());
+        assertEquals(valueOf(10), instanceProperties.getMaxConcurrentCalls());
+        assertEquals(valueOf(100), instanceProperties.getEventConsumerBufferSize());
+        assertEquals(ofSeconds(30), instanceProperties.getMaxWaitDuration());
 
         // replace entry
         registry.replace(entryName, circuitBreaker);

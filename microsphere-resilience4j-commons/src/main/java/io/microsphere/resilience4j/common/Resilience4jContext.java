@@ -113,7 +113,7 @@ public class Resilience4jContext<E> {
     /**
      * Get the start time of the execution.
      *
-     * @return <code>null</code> if {@link #setStartTime(Long)} method will be invoked
+     * @return <code>null</code> if {@link #setStartTime(Long)} has not been invoked
      */
     @Nullable
     public Long getStartTime() {
@@ -132,9 +132,9 @@ public class Resilience4jContext<E> {
     }
 
     /**
-     * Set the result of the execution.
+     * Get the result of the execution.
      *
-     * @return <code>null</code> if the target callback does not return value or is failed
+     * @return <code>null</code> if the target callback does not return a value or has failed
      */
     @Nullable
     public Object getResult() {
@@ -144,7 +144,7 @@ public class Resilience4jContext<E> {
     /**
      * Set the failure of the execution.
      *
-     * @param failure
+     * @param failure the failure of the execution
      * @return {@link Resilience4jContext}
      */
     public Resilience4jContext setFailure(Throwable failure) {
@@ -153,7 +153,7 @@ public class Resilience4jContext<E> {
     }
 
     /**
-     * Set the failure of the execution.
+     * Get the failure of the execution.
      *
      * @return <code>null</code> if the target callback executes successfully
      */
@@ -288,7 +288,7 @@ public class Resilience4jContext<E> {
     /**
      * Set the current {@link Resilience4jContext}
      *
-     * @param context the {@link Resilience4jContext} , must not be <code>null</code>
+     * @param context the {@link Resilience4jContext}, may be <code>null</code>
      */
     public static void setContext(@Nullable Resilience4jContext context) {
         contextHolder.set(context);

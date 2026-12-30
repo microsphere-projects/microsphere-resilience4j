@@ -22,7 +22,7 @@ import io.github.resilience4j.retry.event.RetryEvent;
 import io.microsphere.resilience4j.spring.common.event.Resilience4jEventConsumerBeanRegistrar;
 
 /**
- * The {@link RetryEvent RetryEvents'} {@link EventConsumer Event consumer beans} register
+ * The registrar for {@link RetryEvent} {@link EventConsumer} beans
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0

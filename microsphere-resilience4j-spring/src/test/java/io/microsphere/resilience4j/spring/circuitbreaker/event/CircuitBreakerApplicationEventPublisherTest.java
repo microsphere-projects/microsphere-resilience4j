@@ -28,9 +28,8 @@ import org.springframework.context.event.EventListener;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.Duration;
-import java.util.concurrent.TimeUnit;
-
+import static java.time.Duration.ofMillis;
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -54,12 +53,12 @@ class CircuitBreakerApplicationEventPublisherTest {
     void test() {
         CircuitBreaker circuitBreaker = registry.circuitBreaker("test");
         circuitBreaker.acquirePermission();
-        circuitBreaker.onSuccess(100, TimeUnit.MILLISECONDS);
+        circuitBreaker.onSuccess(100, MILLISECONDS);
     }
 
     @EventListener(CircuitBreakerOnSuccessEvent.class)
     void onCircuitBreakerOnSuccessEvent(CircuitBreakerOnSuccessEvent event) {
         assertEquals("test", event.getCircuitBreakerName());
-        assertEquals(Duration.ofMillis(100), event.getElapsedDuration());
+        assertEquals(ofMillis(100), event.getElapsedDuration());
     }
 }

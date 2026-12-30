@@ -112,7 +112,7 @@ public class RateLimiterTemplate extends Resilience4jTemplate<RateLimiter, RateL
      * Register the {@link EventConsumer} of {@link RateLimiterOnDrainedEvent}.
      *
      * @param entryName     the name of entry
-     * @param eventConsumer the {@link EventConsumer} of {@link RateLimiterOnFailureEvent}
+     * @param eventConsumer the {@link EventConsumer} of {@link RateLimiterOnDrainedEvent}
      * @return {@link RateLimiterTemplate}
      */
     public RateLimiterTemplate onDrainedEvent(String entryName, EventConsumer<RateLimiterOnDrainedEvent> eventConsumer) {

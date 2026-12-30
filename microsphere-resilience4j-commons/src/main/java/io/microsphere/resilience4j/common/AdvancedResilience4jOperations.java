@@ -34,7 +34,7 @@ import java.util.function.Function;
 import static io.microsphere.util.ExceptionUtils.wrap;
 
 /**
- * The Resilience4j advanced operations extend {@link Resilience4jOperations} includes:
+ * The Resilience4j advanced operations extend {@link Resilience4jOperations} and include:
  * <ul>
  *     <li>The Operations for Getter :
  *      <ul>
@@ -57,8 +57,9 @@ import static io.microsphere.util.ExceptionUtils.wrap;
  *        <li>{@link #getEntry(String)}</li>
  *        <li>{@link #createEntry(String)}</li>
  *        <li>{@link #removeEntry(String)}</li>
- *        <li>{@link #replaceEntry(String, C)}</li>
+ *        <li>{@link #replaceEntry(String, E)}</li>
  *     </ul>
+ *     </li>
  *     <li>The extended One-Time Operations:
  *     <ul>
  *         <li>{@link #execute(String, Consumer)}</li>
@@ -144,7 +145,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
             logger.trace("The configuration[name : '{}'] was found in the registry[{}] : {}", configName, registry, configuration);
         } else {
             configuration = getDefaultConfig();
-            logger.trace("The configuration[name : '{}'] was not found in the registry[{}, the default will be used : {}]", configName, registry, configuration);
+            logger.trace("The configuration[name : '{}'] was not found in the registry[{}], the default will be used : {}", configName, registry, configuration);
         }
         return configuration;
     }
@@ -168,7 +169,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      *
      * @param configName    the configuration name
      * @param configuration the added configuration
-     * @return {@link Resilience4jTemplate}
+     * @return {@link AdvancedResilience4jOperations}
      */
     default AdvancedResilience4jOperations<E, C, R> addConfiguration(String configName, C configuration) {
         Logger logger = getLogger();
@@ -247,10 +248,10 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
         final E oldEntry;
         if (optionalEntry.isPresent()) {
             oldEntry = optionalEntry.get();
-            logger.trace("The entry[name : '{}' , old : {}] was replaced in the registry[{}] : ", name, oldEntry, registry, newEntry);
+            logger.trace("The entry[name : '{}' , old : {}] was replaced in the registry[{}] with new entry : {}", name, oldEntry, registry, newEntry);
         } else {
             oldEntry = null;
-            logger.trace("The old entry[name : '{}'] was not found in the registry[{}], the new one will be add : {}", name, registry, newEntry);
+            logger.trace("The old entry[name : '{}'] was not found in the registry[{}], the new one will be added : {}", name, registry, newEntry);
         }
         return oldEntry;
     }
@@ -286,10 +287,10 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
     }
 
     /**
-     * Call the {@link Consumer consumer} of the Resilience4j's entry without result
+     * Call the {@link ThrowableConsumer consumer} of the Resilience4j's entry without result
      *
      * @param name          the name of the Resilience4j's entry
-     * @param entryConsumer the {@link Consumer consumer} of the Resilience4j's entry
+     * @param entryConsumer the {@link ThrowableConsumer consumer} of the Resilience4j's entry
      * @throws Throwable any error caused by the execution of the <code>entryConsumer</code>
      */
     default AdvancedResilience4jOperations<E, C, R> call(String name, ThrowableConsumer<E> entryConsumer) throws Throwable {
@@ -301,10 +302,10 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
     }
 
     /**
-     * Call the {@link Consumer consumer} of the Resilience4j's entry without result
+     * Call the {@link ThrowableConsumer consumer} of the Resilience4j's entry without result
      *
      * @param name           the name of the Resilience4j's entry
-     * @param entryConsumer  the {@link Consumer consumer} of the Resilience4j's entry
+     * @param entryConsumer  the {@link ThrowableConsumer consumer} of the Resilience4j's entry
      * @param throwableClass the sub-type of {@link Throwable}
      * @param <TR>           the sub-type of {@link Throwable}
      * @throws TR any error caused by the execution of the <code>entryConsumer</code>
@@ -344,7 +345,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * @param <T>            the type of result
      * @param <TR>           the sub-type of {@link Throwable}
      * @return the result of the <code>entryFunction</code>
-     * @throws Throwable any error caused by the execution of the <code>entryFunction</code>
+     * @throws TR any error caused by the execution of the <code>entryFunction</code>
      */
     default <T, TR extends Throwable> T call(String name, ThrowableFunction<E, T> entryFunction, Class<TR> throwableClass)
             throws TR {

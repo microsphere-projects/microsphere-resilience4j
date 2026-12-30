@@ -35,7 +35,7 @@ import static io.github.resilience4j.bulkhead.event.BulkheadEvent.Type.CALL_PERM
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * {@link EnableBulkhead} Test
+ * {@link EnableThreadPoolBulkhead} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0

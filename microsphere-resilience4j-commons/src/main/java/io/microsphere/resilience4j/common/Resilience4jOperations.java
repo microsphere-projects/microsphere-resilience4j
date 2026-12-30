@@ -34,8 +34,10 @@ import static io.microsphere.util.ExceptionUtils.wrap;
  *      </ul>
  *     </li>
  *     <li>Two-Phase Operations :
- *        <li>{@link #begin(String) the first phase} if {@link #isBeginSupported() supported}</li>
- *        <li>{@link #end(Resilience4jContext) the second phase} if {@link #isEndSupported() supported}</li>
+ *        <ul>
+ *          <li>{@link #begin(String) the first phase} if {@link #isBeginSupported() supported}</li>
+ *          <li>{@link #end(Resilience4jContext) the second phase} if {@link #isEndSupported() supported}</li>
+ *        </ul>
  *     </li>
  * </ul>
  *
@@ -89,13 +91,13 @@ public interface Resilience4jOperations<E> {
     }
 
     /**
-     * Call the callback with result, and may throw any error
+     * Call the callback without result, and may throw any error
      *
      * @param name           the name of the Resilience4j's entry
      * @param callback       the callback to be executed
      * @param throwableClass the sub-class of the {@link Throwable}
      * @param <TR>           the sub-class of the {@link Throwable}
-     * @throws Throwable any error caused by the execution of the callback
+     * @throws TR any error caused by the execution of the callback
      */
     default <TR extends Throwable> void call(String name, ThrowableAction callback, Class<TR> throwableClass) throws TR {
         try {
@@ -130,7 +132,7 @@ public interface Resilience4jOperations<E> {
      * @param throwableClass the sub-class of the {@link Throwable}
      * @param <T>            the type of result
      * @param <TR>           the sub-class of the {@link Throwable}
-     * @throws Throwable any error caused by the execution of the callback
+     * @throws TR any error caused by the execution of the callback
      */
     default <T, TR extends Throwable> T call(String name, ThrowableSupplier<T> callback, Class<TR> throwableClass) throws TR {
         try {

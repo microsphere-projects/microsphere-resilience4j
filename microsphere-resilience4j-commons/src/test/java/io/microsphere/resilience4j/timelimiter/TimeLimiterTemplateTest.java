@@ -45,9 +45,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class TimeLimiterTemplateTest extends AbstractResilience4jTemplateTest<TimeLimiter, TimeLimiterConfig, TimeLimiterRegistry, TimeLimiterTemplate> {
 
-    private final long timeoutDurationInMills = 50;
+    private final long timeoutDurationInMillis = 50;
 
-    private final Duration timeoutDuration = ofMillis(timeoutDurationInMills);
+    private final Duration timeoutDuration = ofMillis(timeoutDurationInMillis);
 
     private ExecutorService executorService;
 
@@ -127,7 +127,7 @@ class TimeLimiterTemplateTest extends AbstractResilience4jTemplateTest<TimeLimit
 
         assertThrows(TimeoutException.class, () -> {
             template.call(entryName, () -> {
-                await(timeoutDurationInMills * 3);
+                await(timeoutDurationInMillis * 3);
             });
         });
     }

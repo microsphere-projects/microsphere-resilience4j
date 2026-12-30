@@ -99,7 +99,7 @@ class Resilience4jUtilsTest {
     }
 
     @Test
-    void testGetEventPublisher() {
+    void testGetEventProcessor() {
         RetryRegistry retryRegistry = RetryRegistry.ofDefaults();
         assertEquals(retryRegistry.getEventPublisher(), getEventProcessor(retryRegistry));
 
@@ -158,7 +158,7 @@ class Resilience4jUtilsTest {
     }
 
     @Test
-    void testCreateTemplatess() {
+    void testCreateTemplates() {
         assertEquals(emptyList(), createTemplates(emptyList()));
         assertEquals(1, createTemplates(ofList(RetryRegistry.ofDefaults())).size());
 

@@ -143,7 +143,7 @@ public class Resilience4jExecutor implements Executor {
     /**
      * Get the entry name prefix
      *
-     * @return n    on-null
+     * @return non-null
      */
     @Nonnull
     public String getEntryNamePrefix() {

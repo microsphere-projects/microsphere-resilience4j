@@ -51,7 +51,7 @@ public @interface EnableRetry {
     /**
      * Whether to publish Resilience4j's events
      *
-     * @return <code>true</code> as default
+     * @return <code>false</code> as default
      */
     @AliasFor(annotation = EnableResilience4j.class, attribute = "publishEvents")
     boolean publishEvents() default false;
@@ -59,7 +59,7 @@ public @interface EnableRetry {
     /**
      * Whether to consume Resilience4j's events
      *
-     * @return <code>true</code> as default
+     * @return <code>false</code> as default
      */
     @AliasFor(annotation = EnableResilience4j.class, attribute = "consumeEvents")
     boolean consumeEvents() default false;

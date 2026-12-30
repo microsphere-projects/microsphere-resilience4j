@@ -30,7 +30,7 @@ import org.springframework.util.ReflectionUtils.MethodFilter;
 import java.lang.reflect.Method;
 
 /**
- * The {@link MethodFilter} for The {@link EventPublisher}s' {@link EventConsumer}
+ * The {@link MethodFilter} for the {@link EventPublisher}s' {@link EventConsumer}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see MethodFilter

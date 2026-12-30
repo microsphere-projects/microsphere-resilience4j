@@ -54,7 +54,7 @@ public class Resilience4jExecutorInterceptor implements Interceptor {
 
     @Override
     public Object intercept(Invocation invocation) throws Throwable {
-        // Current method will be not executed
+        // The current method will not be executed
         return invocation.proceed();
     }
 

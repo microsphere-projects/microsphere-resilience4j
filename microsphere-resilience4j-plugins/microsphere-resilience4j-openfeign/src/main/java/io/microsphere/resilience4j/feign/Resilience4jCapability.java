@@ -42,7 +42,7 @@ public class Resilience4jCapability implements Capability {
     public static final String DEFAULT_ENTRY_NAME_PREFIX = "feign@";
 
     /**
-     * The default {@link DecoratedPoint decorated type}
+     * The default {@link DecoratedPoint decorated point}
      */
     public static final DecoratedPoint DEFAULT_DECORATED_POINT = CLIENT;
 
@@ -81,7 +81,7 @@ public class Resilience4jCapability implements Capability {
     }
 
     /**
-     * Get {@link DecoratedPoint decorated type}
+     * Get the {@link DecoratedPoint decorated point}
      *
      * @return non-null
      */

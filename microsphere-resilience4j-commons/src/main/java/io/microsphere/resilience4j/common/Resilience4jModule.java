@@ -75,7 +75,7 @@ public enum Resilience4jModule {
     CIRCUIT_BREAKER(CIRCUIT_BREAKER_MODULE_NAME, CircuitBreaker.class, CircuitBreakerConfig.class, CommonCircuitBreakerConfigurationProperties.class, CircuitBreakerEvent.class, CircuitBreakerRegistry.class, 1),
 
     /**
-     * {@link RateLimiter} Module
+     * {@link RateLimiter} module
      */
     RATE_LIMITER(RATE_LIMITER_MODULE_NAME, RateLimiter.class, RateLimiterConfig.class, CommonRateLimiterConfigurationProperties.class, RateLimiterEvent.class, RateLimiterRegistry.class, 2),
 
@@ -180,7 +180,7 @@ public enum Resilience4jModule {
     /**
      * Get the default order of Resilience4j's entry as an aspect
      *
-     * @return non-null
+     * @return the default aspect order
      * @see <a href="https://resilience4j.readme.io/docs/getting-started-3#aspect-order">Resilience4j Aspect order</a>
      */
     public int getDefaultAspectOrder() {
@@ -213,6 +213,7 @@ public enum Resilience4jModule {
      *                 <li>{@link #getRegistryClass() the entry registry class}</li>
      *             </ul>
      * @return the {@link Resilience4jModule} member if found
+     * @throws IllegalArgumentException if the specified type can't be found in {@link Resilience4jModule}
      */
     public static Resilience4jModule valueOf(Class<?> type) {
         Resilience4jModule module = null;

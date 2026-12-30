@@ -45,13 +45,11 @@ import static io.microsphere.spring.web.util.WebScope.REQUEST;
 import static io.microsphere.util.Assert.assertNotNull;
 
 /**
- * The abstract template class for Resilience4j's {@link HandlerMethodInterceptor}
+ * The {@link HandlerMethodInterceptor} for Resilience4j
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jPlugin
  * @see HandlerMethodInterceptor
- * @see io.microsphere.spring.webmvc.annotation.EnableWebMvcExtension
- * @see io.microsphere.spring.webflux.annotation.EnableWebFluxExtension
  * @since 1.0.0
  */
 public class Resilience4jHandlerMethodInterceptor implements HandlerMethodInterceptor,
@@ -99,7 +97,7 @@ public class Resilience4jHandlerMethodInterceptor implements HandlerMethodInterc
     }
 
     /**
-     * Get the {@link Resilience4jTemplate}
+     * Get the {@link Resilience4jFacade}
      *
      * @return non-null
      */

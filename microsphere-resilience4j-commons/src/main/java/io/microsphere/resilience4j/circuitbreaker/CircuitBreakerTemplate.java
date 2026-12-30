@@ -172,10 +172,10 @@ public class CircuitBreakerTemplate extends Resilience4jTemplate<CircuitBreaker,
     }
 
     /**
-     * Register the {@link EventConsumer} for {@link CircuitBreakerOnSlowCallRateExceededEvent}.
+     * Register the {@link EventConsumer} for {@link CircuitBreakerOnStateTransitionEvent}.
      *
      * @param entryName     the name of {@link CircuitBreaker} instance
-     * @param eventConsumer the {@link EventConsumer} for {@link CircuitBreakerOnSlowCallRateExceededEvent}
+     * @param eventConsumer the {@link EventConsumer} for {@link CircuitBreakerOnStateTransitionEvent}
      * @return {@link CircuitBreakerTemplate}
      */
     public CircuitBreakerTemplate onStateTransitionEvent(String entryName, EventConsumer<CircuitBreakerOnStateTransitionEvent> eventConsumer) {

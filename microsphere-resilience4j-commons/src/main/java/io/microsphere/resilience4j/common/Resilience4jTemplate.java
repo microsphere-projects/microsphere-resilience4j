@@ -65,8 +65,8 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     protected final EventProcessor registryEventProcessor;
 
     /**
-     * Local Cache using {@link HashMap} with better performance,
-     * it's no thread-safe and can be thread-safe if and only if it's initialized by
+     * Local Cache using {@link HashMap} with better performance;
+     * it's not thread-safe and can be thread-safe if and only if it's initialized by
      * {@link #initLocalEntriesCache(String)} at the initialization phase.
      */
     protected final Map<String, E> localEntriesCache;
@@ -193,8 +193,8 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     }
 
     /**
-     * Default, an instance of {@link HashMap} will be created as a local cache to enhance better performance ,
-     * it's no thread-safe and can be thread-safe if and only if it's initialized by
+     * By default, an instance of {@link HashMap} will be created as a local cache to enhance performance;
+     * it's not thread-safe and can be thread-safe if and only if it's initialized by
      * {@link #initLocalEntriesCache(String)} at the initialization phase.
      *
      * @return {@link HashMap} as default, <code>null</code> means the local cache is not required.
@@ -247,7 +247,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
      *
      * @param configName    the configuration name
      * @param configuration the added configuration
-     * @return {@link Resilience4jTemplate}
+     * @return {@link AdvancedResilience4jOperations}
      */
     @Override
     public final AdvancedResilience4jOperations<E, C, R> addConfiguration(String configName, C configuration) {
@@ -272,7 +272,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
         E entry = getEntry(name);
         Resilience4jContext<E> context = new Resilience4jContext(name, entry);
         doBegin(context);
-        logger.trace("begin() operation was executed -> ", context);
+        logger.trace("begin() operation was executed -> {}", context);
         return context;
     }
 
@@ -303,7 +303,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     /**
      * Register the {@link EventConsumer} of {@link EntryRemovedEvent}
      *
-     * @param entryRemovedEventEventConsumer the {@link EventConsumer} of {@link EntryAddedEvent}
+     * @param entryRemovedEventEventConsumer the {@link EventConsumer} of {@link EntryRemovedEvent}
      * @return {@link Resilience4jTemplate}
      */
     public final Resilience4jTemplate<E, C, R> onEntryRemovedEvent(EventConsumer<EntryRemovedEvent<E>> entryRemovedEventEventConsumer) {
@@ -313,7 +313,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     /**
      * Register the {@link EventConsumer} of {@link EntryReplacedEvent}
      *
-     * @param entryReplacedEventEventConsumer the {@link EventConsumer} of {@link EntryAddedEvent}
+     * @param entryReplacedEventEventConsumer the {@link EventConsumer} of {@link EntryReplacedEvent}
      * @return {@link Resilience4jTemplate}
      */
     public final Resilience4jTemplate<E, C, R> onEntryReplacedEvent(EventConsumer<EntryReplacedEvent<E>> entryReplacedEventEventConsumer) {
@@ -334,7 +334,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     }
 
     /**
-     * Register the {@link EventConsumer} for {@link E Resilience4j's entry, e.g., {@link CircuitBreaker}}
+     * Register the {@link EventConsumer} for Resilience4j's entry, e.g., {@link CircuitBreaker}
      *
      * @param entryName     the name of Resilience4j's entry
      * @param eventType     the event type of Resilience4j's entry
@@ -365,7 +365,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     /**
      * Set the priority
      *
-     * @param priority
+     * @param priority the priority
      * @return {@link Resilience4jTemplate}
      */
     public final Resilience4jTemplate<E, C, R> setPriority(int priority) {

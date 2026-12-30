@@ -39,20 +39,20 @@ class CallbackChainTest {
 
     private static final String TEST_NAME = "test";
 
-    private static final ThrowableSupplier<String> TEST_SUPPILER = () -> "Hello,World";
+    private static final ThrowableSupplier<String> TEST_SUPPLIER = () -> "Hello,World";
 
     private CallbackChain<String> emptyCallbackChain;
     private CallbackChain<String> callbackChain;
 
     @BeforeEach
     void setUp() {
-        this.emptyCallbackChain = new CallbackChain<>(TEST_NAME, TEST_SUPPILER, emptyList());
-        this.callbackChain = new CallbackChain<>(TEST_NAME, TEST_SUPPILER, createTemplates(ofList(new InMemoryBulkheadRegistry(), new InMemoryRetryRegistry())));
+        this.emptyCallbackChain = new CallbackChain<>(TEST_NAME, TEST_SUPPLIER, emptyList());
+        this.callbackChain = new CallbackChain<>(TEST_NAME, TEST_SUPPLIER, createTemplates(ofList(new InMemoryBulkheadRegistry(), new InMemoryRetryRegistry())));
     }
 
     @Test
     void testGet() throws Throwable {
-        assertEquals(TEST_SUPPILER.get(), this.emptyCallbackChain.get());
-        assertEquals(TEST_SUPPILER.get(), this.callbackChain.get());
+        assertEquals(TEST_SUPPLIER.get(), this.emptyCallbackChain.get());
+        assertEquals(TEST_SUPPLIER.get(), this.callbackChain.get());
     }
 }

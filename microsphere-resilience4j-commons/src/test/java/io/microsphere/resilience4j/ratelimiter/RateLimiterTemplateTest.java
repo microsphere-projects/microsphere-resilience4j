@@ -41,9 +41,9 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  */
 class RateLimiterTemplateTest extends AbstractResilience4jTemplateTest<RateLimiter, RateLimiterConfig, RateLimiterRegistry, RateLimiterTemplate> {
 
-    private final long durationInMills = 50;
+    private final long durationInMillis = 50;
 
-    private final Duration duration = ofMillis(durationInMills);
+    private final Duration duration = ofMillis(durationInMillis);
 
     @Override
     protected RateLimiterConfig createEntryConfig() {

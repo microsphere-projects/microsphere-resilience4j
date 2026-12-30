@@ -28,9 +28,10 @@ import org.springframework.context.event.EventListener;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
-import java.time.Duration;
-import java.util.concurrent.TimeUnit;
-
+import static java.lang.Integer.valueOf;
+import static java.time.Duration.ofMillis;
+import static java.time.Duration.ofSeconds;
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -58,17 +59,17 @@ class EnableCircuitBreakerTest {
     void test() {
         CircuitBreaker circuitBreaker = registry.circuitBreaker("test");
         circuitBreaker.acquirePermission();
-        circuitBreaker.onSuccess(100, TimeUnit.MILLISECONDS);
+        circuitBreaker.onSuccess(100, MILLISECONDS);
 
         CommonCircuitBreakerConfigurationProperties.InstanceProperties instanceProperties = properties.getInstances().get("test");
         assertEquals(Float.valueOf(0.7f), instanceProperties.getSlowCallRateThreshold());
-        assertEquals(Integer.valueOf(100), instanceProperties.getSlidingWindowSize());
-        assertEquals(Duration.ofSeconds(30), instanceProperties.getWaitDurationInOpenState());
+        assertEquals(valueOf(100), instanceProperties.getSlidingWindowSize());
+        assertEquals(ofSeconds(30), instanceProperties.getWaitDurationInOpenState());
     }
 
     @EventListener(CircuitBreakerOnSuccessEvent.class)
     void onCircuitBreakerOnSuccessEvent(CircuitBreakerOnSuccessEvent event) {
         assertEquals("test", event.getCircuitBreakerName());
-        assertEquals(Duration.ofMillis(100), event.getElapsedDuration());
+        assertEquals(ofMillis(100), event.getElapsedDuration());
     }
 }

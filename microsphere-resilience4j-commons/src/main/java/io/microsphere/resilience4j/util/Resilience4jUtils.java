@@ -123,7 +123,7 @@ public abstract class Resilience4jUtils implements Utils {
         } else if (entry instanceof Retry) {
             return getEventProcessor((Retry) entry);
         }
-        String errorMessage = format("The entry only supports these modules :  {}", Arrays.toString(values()));
+        String errorMessage = format("The entry only supports these modules : {}", Arrays.toString(values()));
         throw new UnsupportedOperationException(errorMessage);
     }
 

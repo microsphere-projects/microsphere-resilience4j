@@ -39,7 +39,7 @@ import static org.springframework.util.ReflectionUtils.findMethod;
 import static org.springframework.util.ReflectionUtils.invokeMethod;
 
 /**
- * Resilience4j {@link EventConsumer Event consumer beans} register
+ * The registrar for Resilience4j {@link EventConsumer} beans
  *
  * @param <E> the type of Resilience4j entry, e.g : {@link CircuitBreaker}
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

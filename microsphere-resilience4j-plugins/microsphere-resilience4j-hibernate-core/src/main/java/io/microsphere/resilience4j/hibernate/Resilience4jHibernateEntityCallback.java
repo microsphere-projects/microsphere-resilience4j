@@ -65,7 +65,7 @@ public class Resilience4jHibernateEntityCallback implements EntityCallback {
 
     @Override
     public void onPostLoad(Object entity, Object id, String[] propertyNames, Type[] types) {
-        doInContext(contextt -> this.facade.end(contextt), true);
+        doInContext(context -> this.facade.end(context), true);
     }
 
     @Override
@@ -77,7 +77,7 @@ public class Resilience4jHibernateEntityCallback implements EntityCallback {
 
     @Override
     public void onPostDelete(Object entity, Object id, Object[] state, String[] propertyNames, Type[] types) {
-        doInContext(contextt -> this.facade.end(contextt), true);
+        doInContext(context -> this.facade.end(context), true);
     }
 
     @Override
@@ -89,7 +89,7 @@ public class Resilience4jHibernateEntityCallback implements EntityCallback {
 
     @Override
     public void onPostInsert(Object entity, Object id, Object[] state, String[] propertyNames, Type[] propertyTypes) {
-        doInContext(contextt -> this.facade.end(contextt), true);
+        doInContext(context -> this.facade.end(context), true);
     }
 
     @Override
@@ -101,7 +101,7 @@ public class Resilience4jHibernateEntityCallback implements EntityCallback {
 
     @Override
     public void onPostUpdate(Object entity, Object id, Object[] state, String[] propertyNames, Type[] propertyTypes) {
-        doInContext(contextt -> this.facade.end(contextt), true);
+        doInContext(context -> this.facade.end(context), true);
     }
 
     protected String buildEntryName(Object entity, String action) {

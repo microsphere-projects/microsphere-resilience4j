@@ -29,9 +29,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.Duration;
-import java.util.concurrent.TimeUnit;
-
+import static java.time.Duration.ofMillis;
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -56,14 +55,14 @@ class CircuitBreakerEventConsumerBeanRegistrarTest {
     void test() {
         CircuitBreaker circuitBreaker = registry.circuitBreaker("test");
         circuitBreaker.acquirePermission();
-        circuitBreaker.onSuccess(100, TimeUnit.MILLISECONDS);
+        circuitBreaker.onSuccess(100, MILLISECONDS);
     }
 
     @Bean
     public EventConsumer<CircuitBreakerOnSuccessEvent> circuitBreakerOnSuccessEventEventConsumer() {
         return event -> {
             assertEquals("test", event.getCircuitBreakerName());
-            assertEquals(Duration.ofMillis(100), event.getElapsedDuration());
+            assertEquals(ofMillis(100), event.getElapsedDuration());
         };
     }
 }

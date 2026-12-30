@@ -43,7 +43,7 @@ import static java.util.Arrays.asList;
  */
 public class ChainableResilience4jFacade implements Resilience4jFacade {
 
-    private final static Logger logger = getLogger(ChainableResilience4jFacade.class);
+    private static final Logger logger = getLogger(ChainableResilience4jFacade.class);
 
     private final List<Resilience4jTemplate> templates;
 
@@ -105,11 +105,11 @@ public class ChainableResilience4jFacade implements Resilience4jFacade {
                 template.end(subContexts[i]);
             }
         }
-        logger.trace("end() operations of {} templates were executed -> {}", context);
+        logger.trace("end() operations of {} templates were executed -> {}", size, context);
     }
 
     /**
-     * Get the delegates
+     * Get the templates
      *
      * @return non-null
      */
@@ -119,7 +119,7 @@ public class ChainableResilience4jFacade implements Resilience4jFacade {
     }
 
     /**
-     * Get the size of delegates
+     * Get the size of templates
      *
      * @return positive integer
      */
@@ -128,7 +128,7 @@ public class ChainableResilience4jFacade implements Resilience4jFacade {
     }
 
     /**
-     * Destroy all the delegates
+     * Destroy all the templates
      */
     public void destroy() {
         templates.forEach(Resilience4jTemplate::destroy);

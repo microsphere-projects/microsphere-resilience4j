@@ -40,7 +40,7 @@ import static org.springframework.util.ReflectionUtils.invokeMethod;
  * Propagating Resilience4j's event to the Spring {@link ApplicationEvent}
  *
  * @param <E>  the type of Resilience4j entry, e.g : {@link CircuitBreaker}
- * @param <ET> the type o Resilience4j entries' event : {@link CircuitBreakerEvent}
+ * @param <ET> the type of Resilience4j entry event, e.g., {@link CircuitBreakerEvent}
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */

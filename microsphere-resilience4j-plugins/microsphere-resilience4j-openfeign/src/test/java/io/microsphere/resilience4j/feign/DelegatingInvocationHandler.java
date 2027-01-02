@@ -22,7 +22,7 @@ import java.lang.reflect.Method;
 /**
  * Delegating {@link InvocationHandler}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InvocationHandler
  * @since 1.0.0
  */

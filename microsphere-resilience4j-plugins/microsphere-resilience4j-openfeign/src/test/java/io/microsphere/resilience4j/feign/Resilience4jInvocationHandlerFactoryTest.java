@@ -23,7 +23,7 @@ import static io.microsphere.resilience4j.feign.Resilience4jCapability.Decorated
 /**
  * {@link Resilience4jInvocationHandlerFactory} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jInvocationHandlerFactory
  * @see AbstractResilience4jFeignTest
  * @since 1.0.0

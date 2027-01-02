@@ -36,6 +36,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static io.microsphere.resilience4j.common.Resilience4jModule.valueOf;
+import static io.microsphere.resilience4j.common.Resilience4jModule.valueOf;
 import static io.microsphere.resilience4j.util.Resilience4jUtils.getEventProcessor;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.Assert.assertNotNull;
@@ -47,7 +48,7 @@ import static io.microsphere.util.ExceptionUtils.create;
  * @param <E> the type of Resilience4j's entry, e.g., {@link CircuitBreaker}
  * @param <C> the type of Resilience4j's entry configuration, e.g., {@link CircuitBreakerConfig}
  * @param <R> the type of Resilience4j's entry registry, e.g., {@link CircuitBreakerRegistry}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jModule
  * @see Resilience4jContext
  * @see Registry
@@ -197,7 +198,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
      * it's not thread-safe and can be thread-safe if and only if it's initialized by
      * {@link #initLocalEntriesCache(String)} at the initialization phase.
      *
-     * @return {@link HashMap} as default, <code>null</code> means the local cache is not required.
+     * @return {@link HashMap} as default, {@codenull} means the local cache is not required.
      */
     @Nullable
     protected Map<String, E> createLocalEntriesCache() {
@@ -207,7 +208,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
     /**
      * Is local entries cached or not?
      *
-     * @return <code>true</code> if cached, otherwise <code>false</code>
+     * @return {@codetrue} if cached, otherwise {@codefalse}
      */
     protected final boolean isLocalEntriesCached() {
         return this.localEntriesCache != null;
@@ -227,7 +228,7 @@ public abstract class Resilience4jTemplate<E, C, R extends Registry<E, C>> imple
      * Get the Resilience4j's entry from cache by the specified name.
      *
      * @param name the name of the Resilience4j's entry
-     * @return <code>null</code> if can't be found or the local cache is not required
+     * @return {@codenull} if can't be found or the local cache is not required
      */
     protected final E getEntryFromCache(String name) {
         E entry = null;

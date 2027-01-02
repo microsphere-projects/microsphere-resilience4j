@@ -31,7 +31,7 @@ import static io.microsphere.util.StringUtils.isNotBlank;
 /**
  * {@link Client} for Resilience4j
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Client
  * @since 1.0.0
  */

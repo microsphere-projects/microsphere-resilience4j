@@ -29,5 +29,4 @@ import io.microsphere.hibernate.test.AbstractHibernateH2Test;
  */
 class Resilience4jHibernateEntityCallbackTest extends AbstractHibernateH2Test {
 
-
 }

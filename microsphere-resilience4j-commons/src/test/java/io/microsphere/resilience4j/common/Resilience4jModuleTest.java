@@ -70,7 +70,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 /**
  * {@link Resilience4jModule} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jModule
  * @since 1.0.0
  */

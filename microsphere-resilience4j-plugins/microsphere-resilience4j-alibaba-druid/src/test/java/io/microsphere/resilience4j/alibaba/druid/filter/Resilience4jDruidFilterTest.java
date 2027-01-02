@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 /**
  * {@link Resilience4jDruidFilter} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jDruidFilter
  * @since 1.0.0
  */

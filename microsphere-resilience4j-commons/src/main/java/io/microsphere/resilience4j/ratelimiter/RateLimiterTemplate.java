@@ -33,7 +33,7 @@ import static io.github.resilience4j.ratelimiter.RateLimiter.waitForPermission;
 /**
  * {@link Resilience4jTemplate} for {@link RateLimiter}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see RateLimiter
  * @see RateLimiterConfig
  * @see RateLimiterRegistry

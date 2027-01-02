@@ -36,7 +36,7 @@ import java.util.List;
 /**
  * Resilience4j decorates MyBatis {@link Executor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jFacade
  * @see Executor
  * @since 1.0.0

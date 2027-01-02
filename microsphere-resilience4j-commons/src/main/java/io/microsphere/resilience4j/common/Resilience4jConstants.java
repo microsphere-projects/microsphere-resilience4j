@@ -26,7 +26,7 @@ import io.github.resilience4j.timelimiter.TimeLimiter;
 /**
  * The constants for Resilience4j
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface Resilience4jConstants {

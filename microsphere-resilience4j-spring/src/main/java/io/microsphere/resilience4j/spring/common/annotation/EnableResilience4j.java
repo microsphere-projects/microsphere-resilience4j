@@ -45,7 +45,7 @@ public @interface EnableResilience4j {
     /**
      * Whether to publish Resilience4j's events
      *
-     * @return <code>false</code> as default
+     * @return {@codefalse} as default
      * @see Resilience4jEventApplicationEventPublisher
      */
     boolean publishEvents() default false;
@@ -53,7 +53,7 @@ public @interface EnableResilience4j {
     /**
      * Whether to consume Resilience4j's events
      *
-     * @return <code>false</code> as default
+     * @return {@codefalse} as default
      * @see Resilience4jEventConsumerBeanRegistrar
      */
     boolean consumeEvents() default false;

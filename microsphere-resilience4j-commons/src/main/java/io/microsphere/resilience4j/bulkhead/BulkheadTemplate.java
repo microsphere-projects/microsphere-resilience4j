@@ -29,7 +29,7 @@ import io.microsphere.resilience4j.common.Resilience4jTemplate;
 /**
  * {@link Resilience4jTemplate} for {@link Bulkhead}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Bulkhead
  * @see BulkheadConfig
  * @see BulkheadRegistry

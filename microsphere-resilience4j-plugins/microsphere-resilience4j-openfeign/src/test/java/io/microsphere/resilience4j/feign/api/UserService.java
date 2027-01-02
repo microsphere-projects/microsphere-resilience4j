@@ -22,7 +22,7 @@ import feign.RequestLine;
 /**
  * {@link User} Service Feign Client
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see User
  * @since 1.0.0
  */

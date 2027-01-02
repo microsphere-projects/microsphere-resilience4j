@@ -34,7 +34,7 @@ import static java.util.concurrent.ForkJoinPool.commonPool;
 /**
  * {@link Resilience4jTemplate} for {@link TimeLimiter}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see TimeLimiter
  * @see TimeLimiterConfig
  * @see TimeLimiterRegistry

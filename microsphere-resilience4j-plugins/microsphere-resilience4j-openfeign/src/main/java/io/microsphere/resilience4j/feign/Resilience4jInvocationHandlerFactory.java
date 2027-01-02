@@ -27,7 +27,7 @@ import java.util.Map;
 /**
  * {@link InvocationHandlerFactory} for Resilience4j
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jInvocationHandler
  * @see InvocationHandlerFactory
  * @since 1.0.0

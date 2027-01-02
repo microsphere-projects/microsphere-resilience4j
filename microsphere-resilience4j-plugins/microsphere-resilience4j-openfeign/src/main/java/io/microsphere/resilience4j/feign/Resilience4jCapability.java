@@ -93,8 +93,8 @@ public class Resilience4jCapability implements Capability {
     /**
      * Whether {@link Client} will be decorated by {@link Resilience4jClient}
      *
-     * @return <code>true</code> if {@link Client} will be decorated by {@link Resilience4jClient},
-     * otherwise <code>false</code>
+     * @return {@codetrue} if {@link Client} will be decorated by {@link Resilience4jClient},
+     * otherwise {@codefalse}
      */
     public boolean isDecoratedClient() {
         return CLIENT.equals(getDecoratedPoint());
@@ -103,8 +103,8 @@ public class Resilience4jCapability implements Capability {
     /**
      * Whether {@link InvocationHandlerFactory} will be decorated by {@link Resilience4jInvocationHandlerFactory}
      *
-     * @return <code>true</code> if {@link InvocationHandlerFactory} will be decorated by {@link Resilience4jInvocationHandlerFactory},
-     * otherwise <code>false</code>
+     * @return {@codetrue} if {@link InvocationHandlerFactory} will be decorated by {@link Resilience4jInvocationHandlerFactory},
+     * otherwise {@codefalse}
      */
     public boolean isDecoratedInvocationHandlerFactory() {
         return INVOCATION_HANDLER_FACTORY.equals(getDecoratedPoint());

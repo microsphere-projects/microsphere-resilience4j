@@ -42,7 +42,7 @@ import static io.microsphere.util.ExceptionUtils.wrap;
  * </ul>
  *
  * @param <E> the type of Resilience4j's entry, e.g., {@link CircuitBreaker}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface Resilience4jOperations<E> {
@@ -147,7 +147,7 @@ public interface Resilience4jOperations<E> {
     /**
      * Whether {@link #begin(String) the first phase} is supported
      *
-     * @return <code>true</code> if supported, otherwise <code>false</code>
+     * @return {@codetrue} if supported, otherwise {@codefalse}
      */
     default boolean isBeginSupported() {
         return true;
@@ -164,7 +164,7 @@ public interface Resilience4jOperations<E> {
     /**
      * Whether {@link #end(Resilience4jContext) the second phase} is supported
      *
-     * @return <code>true</code> if supported, otherwise <code>false</code>
+     * @return {@codetrue} if supported, otherwise {@codefalse}
      */
     default boolean isEndSupported() {
         return true;

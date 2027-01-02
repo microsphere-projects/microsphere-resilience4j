@@ -26,7 +26,7 @@ import org.apache.ibatis.plugin.Invocation;
 /**
  * Resilience4j x MyBatis {@link Executor}'s {@link Interceptor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jFacade
  * @see Interceptor
  * @see Executor

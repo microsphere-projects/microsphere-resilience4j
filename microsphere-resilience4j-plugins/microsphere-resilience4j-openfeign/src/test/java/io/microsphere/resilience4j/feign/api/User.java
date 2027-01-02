@@ -21,7 +21,7 @@ import java.util.Objects;
 /**
  * User
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see UserService
  * @since 1.0.0
  */

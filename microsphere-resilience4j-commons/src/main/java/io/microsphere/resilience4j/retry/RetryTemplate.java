@@ -32,7 +32,7 @@ import static io.github.resilience4j.retry.Retry.decorateCheckedSupplier;
 /**
  * {@link Resilience4jTemplate} for {@link Retry}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Retry
  * @see RetryConfig
  * @see RetryRegistry

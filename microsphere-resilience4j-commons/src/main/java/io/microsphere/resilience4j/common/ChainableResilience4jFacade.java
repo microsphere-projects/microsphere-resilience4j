@@ -33,7 +33,7 @@ import static java.util.Arrays.asList;
 /**
  * {@link Resilience4jFacade} implementation delegates to the instances of {@link Resilience4jOperations}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jFacade
  * @see Resilience4jOperations
  * @see Resilience4jTemplate

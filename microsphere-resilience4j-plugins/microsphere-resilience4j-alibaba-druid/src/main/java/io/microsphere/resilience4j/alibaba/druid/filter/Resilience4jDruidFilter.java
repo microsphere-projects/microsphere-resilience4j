@@ -52,7 +52,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
  *
  * <b>Note: Resilience4jDruidFilter only supports {@link Statement} and {@link PreparedStatement}</b>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Filter
  * @see FilterAdapter
  * @since 1.0.0

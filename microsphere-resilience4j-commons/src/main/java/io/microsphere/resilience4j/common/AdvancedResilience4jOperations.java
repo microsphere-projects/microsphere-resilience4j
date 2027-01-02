@@ -73,7 +73,7 @@ import static io.microsphere.util.ExceptionUtils.wrap;
  * @param <E> the type of Resilience4j's entry, e.g., {@link CircuitBreaker}
  * @param <C> the type of Resilience4j's entry configuration, e.g., {@link CircuitBreakerConfig}
  * @param <R> the type of Resilience4j's entry registry, e.g., {@link CircuitBreakerRegistry}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jModule
  * @since 1.0.0
  */
@@ -216,7 +216,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * Remove the Resilience4j's entry.
      *
      * @param name the name of the Resilience4j's entry
-     * @return <code>null</code> if can't be found by <code>name</code>
+     * @return {@codenull} if can't be found by {@codename}
      */
     @Nullable
     default E removeEntry(String name) {
@@ -239,7 +239,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      *
      * @param name     the name of the Resilience4j's entry
      * @param newEntry the new Resilience4j's entry
-     * @return the old Resilience4j's entry if replaced, otherwise <code>null</code>
+     * @return the old Resilience4j's entry if replaced, otherwise {@codenull}
      */
     default E replaceEntry(String name, E newEntry) {
         Logger logger = getLogger();
@@ -276,7 +276,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * @param name          the name of the Resilience4j's entry
      * @param entryFunction the {@link Function function} of the Resilience4j's entry
      * @param <T>           the type of result
-     * @return the result of the <code>entryFunction</code>
+     * @return the result of the {@codeentryFunction}
      */
     default <T> T execute(String name, Function<E, T> entryFunction) {
         Logger logger = getLogger();
@@ -291,7 +291,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      *
      * @param name          the name of the Resilience4j's entry
      * @param entryConsumer the {@link ThrowableConsumer consumer} of the Resilience4j's entry
-     * @throws Throwable any error caused by the execution of the <code>entryConsumer</code>
+     * @throws Throwable any error caused by the execution of the {@codeentryConsumer}
      */
     default AdvancedResilience4jOperations<E, C, R> call(String name, ThrowableConsumer<E> entryConsumer) throws Throwable {
         Logger logger = getLogger();
@@ -308,7 +308,7 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * @param entryConsumer  the {@link ThrowableConsumer consumer} of the Resilience4j's entry
      * @param throwableClass the sub-type of {@link Throwable}
      * @param <TR>           the sub-type of {@link Throwable}
-     * @throws TR any error caused by the execution of the <code>entryConsumer</code>
+     * @throws TR any error caused by the execution of the {@codeentryConsumer}
      */
     default <TR extends Throwable> AdvancedResilience4jOperations<E, C, R> call(String name, ThrowableConsumer<E> entryConsumer,
                                                                                 Class<TR> throwableClass) throws TR {
@@ -325,8 +325,8 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * @param name          the name of the Resilience4j's entry
      * @param entryFunction the {@link Function function} of the Resilience4j's entry
      * @param <T>           the type of result
-     * @return the result of the <code>entryFunction</code>
-     * @throws Throwable any error caused by the execution of the <code>entryFunction</code>
+     * @return the result of the {@codeentryFunction}
+     * @throws Throwable any error caused by the execution of the {@codeentryFunction}
      */
     default <T> T call(String name, ThrowableFunction<E, T> entryFunction) throws Throwable {
         Logger logger = getLogger();
@@ -344,8 +344,8 @@ public interface AdvancedResilience4jOperations<E, C, R extends Registry<E, C>> 
      * @param throwableClass the sub-type of {@link Throwable}
      * @param <T>            the type of result
      * @param <TR>           the sub-type of {@link Throwable}
-     * @return the result of the <code>entryFunction</code>
-     * @throws TR any error caused by the execution of the <code>entryFunction</code>
+     * @return the result of the {@codeentryFunction}
+     * @throws TR any error caused by the execution of the {@codeentryFunction}
      */
     default <T, TR extends Throwable> T call(String name, ThrowableFunction<E, T> entryFunction, Class<TR> throwableClass)
             throws TR {

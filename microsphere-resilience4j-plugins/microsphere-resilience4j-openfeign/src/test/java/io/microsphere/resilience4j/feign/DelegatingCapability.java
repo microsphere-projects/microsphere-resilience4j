@@ -22,7 +22,7 @@ import feign.InvocationHandlerFactory;
 /**
  * Delegating {@link Capability}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Capability
  * @see DelegatingInvocationHandlerFactory
  * @since 1.0.0

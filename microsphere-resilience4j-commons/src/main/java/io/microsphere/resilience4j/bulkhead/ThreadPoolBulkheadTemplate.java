@@ -32,7 +32,7 @@ import java.util.concurrent.CompletionStage;
 /**
  * {@link Resilience4jTemplate} for {@link ThreadPoolBulkhead}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ThreadPoolBulkhead
  * @see ThreadPoolBulkheadConfig
  * @see ThreadPoolBulkheadRegistry

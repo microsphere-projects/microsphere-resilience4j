@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 /**
  * {@link BulkheadTemplate} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see BulkheadTemplate
  * @since 1.0.0
  */

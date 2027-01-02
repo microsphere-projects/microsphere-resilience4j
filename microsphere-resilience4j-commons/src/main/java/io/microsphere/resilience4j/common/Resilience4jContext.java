@@ -32,7 +32,7 @@ import static java.util.Collections.unmodifiableMap;
  * The context of Resilience4j
  *
  * @param <E> the type of Resilience4j's entry, e.g., {@link CircuitBreaker}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jModule
  * @since 1.0.0
  */
@@ -58,13 +58,13 @@ public class Resilience4jContext<E> {
     private Long startTime;
 
     /**
-     * The execution result, if <code>null</code>, it means the execution does not return any value.
+     * The execution result, if {@codenull}, it means the execution does not return any value.
      */
     @Nullable
     private Object result;
 
     /**
-     * The optional {@link Throwable} instance, if <code>null</code>, it means the execution is successful.
+     * The optional {@link Throwable} instance, if {@codenull}, it means the execution is successful.
      */
     @Nullable
     private Throwable failure;
@@ -113,7 +113,7 @@ public class Resilience4jContext<E> {
     /**
      * Get the start time of the execution.
      *
-     * @return <code>null</code> if {@link #setStartTime(Long)} has not been invoked
+     * @return {@codenull} if {@link #setStartTime(Long)} has not been invoked
      */
     @Nullable
     public Long getStartTime() {
@@ -134,7 +134,7 @@ public class Resilience4jContext<E> {
     /**
      * Get the result of the execution.
      *
-     * @return <code>null</code> if the target callback does not return a value or has failed
+     * @return {@codenull} if the target callback does not return a value or has failed
      */
     @Nullable
     public Object getResult() {
@@ -155,7 +155,7 @@ public class Resilience4jContext<E> {
     /**
      * Get the failure of the execution.
      *
-     * @return <code>null</code> if the target callback executes successfully
+     * @return {@codenull} if the target callback executes successfully
      */
     @Nullable
     public Throwable getFailure() {
@@ -179,7 +179,7 @@ public class Resilience4jContext<E> {
      * Check whether the attribute exists by name.
      *
      * @param name the attribute name
-     * @return <code>true</code> if exists, otherwise <code>false</code>
+     * @return {@codetrue} if exists, otherwise {@codefalse}
      */
     public boolean hasAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -190,7 +190,7 @@ public class Resilience4jContext<E> {
      * Get the attribute value by name.
      *
      * @param name the attribute name
-     * @return the attribute value if found, otherwise <code>null</code>
+     * @return the attribute value if found, otherwise {@codenull}
      */
     public <T> T getAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -202,7 +202,7 @@ public class Resilience4jContext<E> {
      *
      * @param name         the attribute name
      * @param defaultValue the default value of attribute
-     * @return the attribute value if found, otherwise <code>defaultValue</code>
+     * @return the attribute value if found, otherwise {@codedefaultValue}
      */
     public <T> T getAttribute(String name, T defaultValue) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -213,7 +213,7 @@ public class Resilience4jContext<E> {
      * Remove the attribute by name.
      *
      * @param name the attribute name
-     * @return the attribute value if removed, otherwise <code>null</code>
+     * @return the attribute value if removed, otherwise {@codenull}
      */
     public <T> T removeAttribute(String name) {
         Map<String, Object> attributes = getOrCreateAttributes();
@@ -278,7 +278,7 @@ public class Resilience4jContext<E> {
     /**
      * Get the current {@link Resilience4jContext}
      *
-     * @return <code>null</code> if there is no {@link Resilience4jContext} associated with the current thread
+     * @return {@codenull} if there is no {@link Resilience4jContext} associated with the current thread
      */
     @Nullable
     public static Resilience4jContext getContext() {
@@ -288,7 +288,7 @@ public class Resilience4jContext<E> {
     /**
      * Set the current {@link Resilience4jContext}
      *
-     * @param context the {@link Resilience4jContext}, may be <code>null</code>
+     * @param context the {@link Resilience4jContext}, may be {@codenull}
      */
     public static void setContext(@Nullable Resilience4jContext context) {
         contextHolder.set(context);
@@ -297,7 +297,7 @@ public class Resilience4jContext<E> {
     /**
      * Remove and return the current {@link Resilience4jContext}
      *
-     * @return <code>null</code> if there is no {@link Resilience4jContext} associated with the current thread
+     * @return {@codenull} if there is no {@link Resilience4jContext} associated with the current thread
      */
     @Nullable
     public static Resilience4jContext removeContext() {
@@ -309,7 +309,7 @@ public class Resilience4jContext<E> {
     /**
      * Do something in the current {@link Resilience4jContext}
      *
-     * @param contextConsumer the {@link Consumer} of {@link Resilience4jContext}, must not be <code>null</code>
+     * @param contextConsumer the {@link Consumer} of {@link Resilience4jContext}, must not be {@codenull}
      */
     public static void doInContext(@Nonnull Consumer<Resilience4jContext> contextConsumer) {
         doInContext(contextConsumer, false);
@@ -318,8 +318,8 @@ public class Resilience4jContext<E> {
     /**
      * Do something in the current {@link Resilience4jContext}
      *
-     * @param contextConsumer the {@link Consumer} of {@link Resilience4jContext}, must not be <code>null</code>
-     * @param forRemoval      if <code>true</code>, remove the current {@link Resilience4jContext} after the contextConsumer
+     * @param contextConsumer the {@link Consumer} of {@link Resilience4jContext}, must not be {@codenull}
+     * @param forRemoval      if {@codetrue}, remove the current {@link Resilience4jContext} after the contextConsumer
      *                        execution.
      */
     public static void doInContext(@Nonnull Consumer<Resilience4jContext> contextConsumer, boolean forRemoval) {

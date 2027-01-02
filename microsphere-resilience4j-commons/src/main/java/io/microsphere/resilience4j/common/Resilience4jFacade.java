@@ -19,7 +19,7 @@ package io.microsphere.resilience4j.common;
 /**
  * The facade of Resilience4j operations whose entry is the array of sub-contexts
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jOperations
  * @see Resilience4jContext
  * @since 1.0.0

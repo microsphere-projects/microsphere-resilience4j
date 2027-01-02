@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @param <E> the type of Resilience4j's entry, e.g., {@link CircuitBreaker}
  * @param <C> the type of Resilience4j's entry configuration, e.g., {@link CircuitBreakerConfig}
  * @param <R> the type of Resilience4j's entry registry, e.g., {@link CircuitBreakerRegistry}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jTemplate
  * @since 1.0.0
  */

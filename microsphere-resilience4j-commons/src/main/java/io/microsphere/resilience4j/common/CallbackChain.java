@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * Resilience4j {@link ThrowableSupplier callback} Chain
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ThrowableSupplier
  * @since 1.0.0
  */

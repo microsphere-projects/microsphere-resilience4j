@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * {@link Resilience4jTemplate} for {@link CircuitBreaker}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see CircuitBreaker
  * @see CircuitBreakerConfig
  * @see CircuitBreakerRegistry

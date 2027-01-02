@@ -21,7 +21,7 @@ import io.microsphere.resilience4j.common.Resilience4jFacade;
 /**
  * {@link Resilience4jClient} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Resilience4jClient
  * @see AbstractResilience4jFeignTest
  * @since 1.0.0

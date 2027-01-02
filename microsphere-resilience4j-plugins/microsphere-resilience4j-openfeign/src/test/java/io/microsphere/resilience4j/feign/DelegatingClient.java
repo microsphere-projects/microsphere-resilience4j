@@ -32,7 +32,7 @@ import static io.microsphere.resilience4j.feign.DelegatingInvocationHandler.getA
 /**
  * Delegating {@link Client}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Client
  * @since 1.0.0
  */

@@ -57,7 +57,7 @@ public @interface EnableBulkhead {
     /**
      * Whether to publish Resilience4j's events
      *
-     * @return <code>false</code> as default
+     * @return {@codefalse} as default
      */
     @AliasFor(annotation = EnableResilience4j.class, attribute = "publishEvents")
     boolean publishEvents() default false;
@@ -65,7 +65,7 @@ public @interface EnableBulkhead {
     /**
      * Whether to consume Resilience4j's events
      *
-     * @return <code>false</code> as default
+     * @return {@codefalse} as default
      */
     @AliasFor(annotation = EnableResilience4j.class, attribute = "consumeEvents")
     boolean consumeEvents() default false;
